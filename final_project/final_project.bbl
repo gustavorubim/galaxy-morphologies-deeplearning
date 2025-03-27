@@ -1,0 +1,40 @@
+\begin{thebibliography}{1}
+
+\bibitem{hubble1926}
+E.~P. Hubble.
+\newblock Extragalactic nebulae.
+\newblock {\em The Astrophysical Journal}, 64:321--369, 1926.
+
+\bibitem{lintott2008}
+C.~J. Lintott, K.~Schawinski, K.~Willett, M.~Rowan-Robinson, D.~Brink, H.~Lin,
+  J.~Babbedge, C.~Tremonti, I.~K. Baldry, K.~Bundy, et~al.
+\newblock Galaxy zoo: Morphologies derived from visual inspection of galaxies
+  from the sloan digital sky survey.
+\newblock {\em Monthly Notices of the Royal Astronomical Society},
+  389(3):1179--1189, 2008.
+
+\bibitem{fortson2012}
+L.~Fortson et~al.
+\newblock Galaxy zoo: Morphological classification and citizen science.
+\newblock {\em Annual Review of Astronomy and Astrophysics}, 50:69--88, 2012.
+
+\bibitem{ball2010}
+N.~M. Ball and R.~J. Brunner.
+\newblock Data mining and machine learning in astronomy.
+\newblock {\em International Journal of Modern Physics D}, 19(07):1049--1106,
+  2010.
+
+\bibitem{huertas2015}
+M.~Huertas-Company et~al.
+\newblock A robust method to estimate the morphology of high-redshift galaxies
+  based on machine learning techniques.
+\newblock {\em The Astrophysical Journal Supplement Series}, 221(1):8, 2015.
+
+\bibitem{dieleman2015}
+S.~Dieleman et~al.
+\newblock Rotation-invariant convolutional neural networks for galaxy
+  morphology prediction.
+\newblock {\em Monthly Notices of the Royal Astronomical Society},
+  450(2):1441--1459, 2015.
+
+\end{thebibliography}

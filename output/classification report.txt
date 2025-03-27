@@ -1,0 +1,70 @@
+Classification Report for Training Set:
+              precision    recall  f1-score   support
+
+   Uncertain       0.82      0.77      0.79    133128
+  Elliptical       0.80      0.52      0.63     43525
+      Spiral       0.84      0.90      0.87    290813
+
+    accuracy                           0.83    467466
+   macro avg       0.82      0.73      0.76    467466
+weighted avg       0.83      0.83      0.82    467466
+
+2024-11-18 09:46:44,770 INFO: 
+Classification Report for Validation Set:
+              precision    recall  f1-score   support
+
+   Uncertain       0.80      0.76      0.78     28533
+  Elliptical       0.77      0.51      0.61      9329
+      Spiral       0.83      0.89      0.86     62330
+
+    accuracy                           0.82    100192
+   macro avg       0.80      0.72      0.75    100192
+weighted avg       0.82      0.82      0.81    100192
+
+
+Classification Report for Training Set:
+              precision    recall  f1-score   support
+
+   Uncertain       0.82      0.77      0.79    133128
+  Elliptical       0.80      0.52      0.63     43525
+      Spiral       0.84      0.90      0.87    290813
+
+    accuracy                           0.83    467466
+   macro avg       0.82      0.73      0.76    467466
+weighted avg       0.83      0.83      0.82    467466
+
+
+Classification Report for Validation Set:
+              precision    recall  f1-score   support
+
+   Uncertain       0.80      0.76      0.78     28533
+  Elliptical       0.77      0.51      0.61      9329
+      Spiral       0.83      0.89      0.86     62330
+
+    accuracy                           0.82    100192
+   macro avg       0.80      0.72      0.75    100192
+weighted avg       0.82      0.82      0.81    100192
+
+2024-11-18 09:46:44,910 INFO: 
+Classification Report for Test Set:
+              precision    recall  f1-score   support
+
+   Uncertain       0.80      0.76      0.78     28529
+  Elliptical       0.78      0.52      0.62      9327
+      Spiral       0.83      0.89      0.86     62319
+
+    accuracy                           0.82    100175
+   macro avg       0.81      0.73      0.76    100175
+weighted avg       0.82      0.82      0.82    100175
+
+
+Classification Report for Test Set:
+              precision    recall  f1-score   support
+
+   Uncertain       0.80      0.76      0.78     28529
+  Elliptical       0.78      0.52      0.62      9327
+      Spiral       0.83      0.89      0.86     62319
+
+    accuracy                           0.82    100175
+   macro avg       0.81      0.73      0.76    100175
+weighted avg       0.82      0.82      0.82    100175

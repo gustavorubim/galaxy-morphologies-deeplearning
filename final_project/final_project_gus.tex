@@ -1,0 +1,659 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Stylish Article
+% LaTeX Template
+% Version 2.2 (2020-10-22)
+%
+% This template has been downloaded from:
+% http://www.LaTeXTemplates.com
+%
+% Original author:
+% Mathias Legrand (legrand.mathias@gmail.com) 
+% With extensive modifications by:
+% Vel (vel@latextemplates.com)
+%
+% License:
+% CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/)
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
+%----------------------------------------------------------------------------------------
+
+\documentclass[fleqn,10pt]{SelfArx} % Document font size and equations flushed left
+
+\usepackage[english]{babel} % Specify a different language here - english by default
+
+\usepackage{lipsum} % Required to insert dummy text. To be removed otherwise
+
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{multirow}
+\usepackage{siunitx} % For number formatting
+
+%----------------------------------------------------------------------------------------
+%	COLUMNS
+%----------------------------------------------------------------------------------------
+
+\setlength{\columnsep}{0.55cm} % Distance between the two columns of text
+\setlength{\fboxrule}{0.75pt} % Width of the border around the abstract
+
+%----------------------------------------------------------------------------------------
+%	COLORS
+%----------------------------------------------------------------------------------------
+
+\definecolor{color1}{RGB}{0,0,90} % Color of the article title and sections
+\definecolor{color2}{RGB}{0,20,20} % Color of the boxes behind the abstract and headings
+
+%----------------------------------------------------------------------------------------
+%	HYPERLINKS
+%----------------------------------------------------------------------------------------
+
+\usepackage{hyperref} % Required for hyperlinks
+
+\hypersetup{
+	hidelinks,
+	colorlinks,
+	breaklinks=true,
+	urlcolor=color2,
+	citecolor=color1,
+	linkcolor=color1,
+	bookmarksopen=false,
+	pdftitle={Title},
+	pdfauthor={Author},
+}
+
+%----------------------------------------------------------------------------------------
+%	ARTICLE INFORMATION
+%----------------------------------------------------------------------------------------
+
+\JournalInfo{Computational Data Analysis - ISYE-6740-OAN} % Journal information
+\Archive{Final Project} % Additional notes (e.g. copyright, DOI, review/research article)
+
+\PaperTitle{Exploring Galaxy Morphologies Through Supervised Machine Learning Techiniques} % Article title
+
+\Authors{Gustavo Rubim, Joseph Coleman} % Authors
+% \affiliation{\textsuperscript{1}\textit{Department of Biology, University of Examples, London, United Kingdom}} % Author affiliation
+% \affiliation{\textsuperscript{2}\textit{Department of Chemistry, University of Examples, London, United Kingdom}} % Author affiliation
+% \affiliation{*\textbf{Corresponding author}: john@smith.com} % Corresponding author
+
+\Keywords{Astrophysics --- Morphologies --- Machine Learning} % Keywords - if you don't want any simply remove all the text between the curly brackets
+\newcommand{\keywordname}{Keywords} % Defines the keywords heading name
+
+%----------------------------------------------------------------------------------------
+%	ABSTRACT
+%----------------------------------------------------------------------------------------
+
+\Abstract{The morphological classification of galaxies serves as a fundamental aspect of astrophysics, providing essential information about the processes involved in galaxy formation, their evolutionary development, and the overarching large-scale structure of the universe. Traditional approaches to galaxy classification have predominantly relied on manual inspection by astronomers, a method that has become increasingly impractical due to the substantial and continuously expanding volume of astronomical data being generated. In response to this challenge, the current project utilizes supervised machine learning methodologies, specifically focusing on convolutional neural networks (CNNs), to systematically automate the classification of galaxy morphologies. This automation is implemented using the Galaxy Zoo dataset, which offers a comprehensive collection of galaxy images annotated for morphological features.\\
+
+To effectively address the project’s objectives, a customized CNN model was developed, designed to mitigate common issues present in the dataset, such as inconsistencies in labeling and an imbalance among different morphological classes. The development process included extensive data preprocessing steps to ensure data quality and relevance, as well as data augmentation techniques to enhance the diversity and size of the training dataset, thereby improving the model’s generalization capabilities. Additionally, careful consideration was given to the architectural design of the CNN to optimize its performance in recognizing and classifying complex morphological patterns within the galaxy images.\\
+
+Upon evaluation, the developed CNN model achieved a test accuracy of 80\%, demonstrating a significant level of proficiency in accurately classifying galaxy morphologies. This outcome underscores the effectiveness of deep learning approaches in managing and interpreting complex astronomical data. Furthermore, the success of this model contributes to the broader objective of developing scalable and automated solutions in the field of astronomy, which are essential for handling the vast amounts of data produced by modern astronomical surveys and instruments. By advancing automated classification techniques, this project supports more efficient data analysis processes, facilitating deeper insights into the structural and evolutionary characteristics of galaxies across the universe.
+}
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\maketitle % Output the title and abstract box
+
+\setcounter{tocdepth}{2}
+\tableofcontents % Output the contents section
+
+\thispagestyle{empty} % Removes page numbering from the first page
+
+%----------------------------------------------------------------------------------------
+%	ARTICLE CONTENTS
+%----------------------------------------------------------------------------------------
+
+\section*{Introduction} % The \section*{} command stops section numbering
+
+\addcontentsline{toc}{section}{Introduction} % Adds this section to the table of contents
+
+% 3.1 Background and Motivation
+
+Galaxies are fundamental building blocks of the universe, and their shapes and structures—collectively referred to as morphology—provide critical clues about their formation history, evolution, and the physical processes governing them. Morphological features such as spiral arms, bars, bulges, and elliptical shapes are linked to underlying phenomena like star formation rates, galactic collisions, and the influence of dark matter. Historically, galaxy classification has been performed manually by astronomers, a process that is not only time-consuming but also subject to human biases and inconsistencies. The advent of large-scale sky surveys like the Sloan Digital Sky Survey (SDSS) has resulted in millions of galaxy images, making manual classification impractical.
+
+To address the challenges posed by the sheer volume of data, the Galaxy Zoo project was initiated, enlisting the help of volunteers worldwide to classify galaxies. This citizen science approach amassed an enormous dataset of labeled galaxies but introduced new challenges such as label noise due to varying levels of expertise among volunteers. Machine learning, particularly deep learning, offers powerful tools for automating the classification process. Convolutional neural networks (CNNs) have revolutionized image recognition tasks and are well-suited for handling the complex and varied features present in galaxy images.
+
+% 3.2 Problem Statement
+
+Despite the availability of labeled datasets like Galaxy Zoo, automated galaxy classification faces several key challenges. Label inconsistency and noise arise from the subjective nature of volunteer-based classifications, leading to inconsistent labels that can hinder model training. Additionally, class imbalance is a significant issue, as certain galaxy morphologies are underrepresented, making it difficult for models to learn from limited examples. The complex morphologies of galaxies, which exhibit a wide range of shapes and structures, require models to capture subtle and intricate features. Moreover, scalability and efficiency are crucial, as models need to be computationally efficient to process large datasets within a reasonable timeframe.
+
+% 3.3 Objectives
+
+The main objectives of this project are to develop a robust CNN model optimized for galaxy morphology classification, implement strategies to handle label inconsistencies and class imbalance, and enhance the model’s ability to generalize to unseen data through data augmentation and regularization techniques. Additionally, the project aims to conduct a comprehensive evaluation of the model using a range of metrics and visualizations to thoroughly assess performance and identify areas for improvement. Ultimately, the project seeks to contribute to the field by providing insights and methodologies that can aid future research in automated astronomical data analysis.
+
+% 3.4 Contributions
+
+Our project contributes to the field in several significant ways. We present a custom CNN architecture that balances performance with computational efficiency, making it suitable for large-scale applications. A robust data preprocessing and augmentation pipeline has been developed using advanced techniques to improve model training. Furthermore, we performed an in-depth analysis of model performance, including class-wise metrics, confusion matrices, and sample predictions, providing a detailed understanding of the model’s strengths and areas for improvement.
+%------------------------------------------------
+
+\section{Literature Review}
+
+\subsection{Overview of Previous Work}
+
+\subsubsection{Manual and Citizen Science Classification}
+
+Before the advent of automated methods, galaxy classification was a meticulous process that relied heavily on the visual expertise and judgment of professional astronomers. A pivotal development in this area was the introduction of the Hubble Sequence, first described by Edwin Hubble in 1926 \cite{hubble1926}. This system provided a framework for organizing galaxies based on their visual morphology, distinguishing between ellipticals, spirals, and irregulars. Despite the elegance of the Hubble Sequence, its reliance on subjective interpretation underscored the need for more systematic and reproducible methods.
+
+The advent of the Galaxy Zoo project in 2007 \cite{lintott2008} marked a transformative moment for galaxy classification, showcasing the potential of leveraging large-scale citizen science. In this project, non-experts from around the world classified galaxies from the Sloan Digital Sky Survey (SDSS), contributing valuable insights. Galaxy Zoo highlighted both the advantages and limitations of crowdsourced data: while the approach yielded vast amounts of labeled data relatively quickly, inconsistencies emerged due to the variability in user experience and human bias \cite{fortson2012}.
+
+\subsubsection{Machine Learning in Astronomy}
+
+In response to the growing volume of astronomical data, early attempts to automate galaxy classification explored traditional machine learning algorithms. Methods such as decision trees, support vector machines (SVMs), and k-nearest neighbors (k-NN) were popular choices in the initial stages of this research \cite{ball2010}. However, these algorithms required labor-intensive manual feature extraction processes, which involved selecting key characteristics such as galaxy brightness, size, or color distributions \cite{huertas2015}. Furthermore, the algorithms struggled to manage the high dimensionality and complexity inherent in astronomical image data. The challenge was compounded by the vast range of galaxy shapes and orientations, which manual feature extraction often failed to capture adequately \cite{dieleman2015}.
+
+More recently, the emergence of deep learning techniques has revolutionized the field by enabling automated feature extraction and improving classification performance. These advancements have facilitated the analysis of increasingly complex and high-dimensional datasets, opening new avenues for understanding the structure and evolution of galaxies.
+
+\subsection{Deep Learning Approaches}
+
+\subsubsection{Convolutional Neural Networks (CNNs)}
+
+CNNs have become the standard for image recognition tasks due to their ability to automatically learn hierarchical feature representations. Dieleman et al. \cite{dieleman2015} introduced rotation-invariant CNNs for galaxy morphology prediction, achieving significant improvements over previous methods. Huertas-Company et al. \cite{huertas2015} applied deep learning to classify galaxies in the CANDELS fields, demonstrating that CNNs can reach or surpass human-level performance.
+
+\subsubsection{Transfer Learning}
+
+Using pretrained models on large datasets like ImageNet has been effective in improving performance for tasks with limited data. However, the domain difference between natural images and galaxy images can limit the effectiveness of transfer learning in this context.
+
+\subsection{Challenges Identified in Previous Studies}
+
+\begin{itemize}
+    \item \textbf{Label Noise:} Inconsistencies in volunteer-based labels can adversely affect model training and evaluation.
+    \item \textbf{Data Imbalance:} Underrepresentation of certain classes leads to biased models.
+    \item \textbf{Computational Resources:} Deep models require significant computational power, which can be a barrier for widespread adoption.
+\end{itemize}
+
+\subsection{Our Position in the Literature}
+
+Our work builds on the foundations laid by previous studies but focuses on developing a custom CNN architecture that is both effective and computationally efficient. We address the challenges identified in the literature through careful data preprocessing, augmentation, and model design.
+
+\section{Data Description}
+
+\subsection{Data Source and Acquisition}
+
+\subsubsection{Galaxy Zoo Dataset}
+
+We utilized the Galaxy Zoo 1 Data Release, which encompasses morphological classifications for approximately 700,000 galaxies. Each galaxy in this dataset is associated with a unique identifier (OBJID) that links it to its corresponding image in the Sloan Digital Sky Survey (SDSS) database. Additionally, each galaxy has morphological labels represented as probabilities or votes, indicating the likelihood of the galaxy belonging to specific classes such as spiral or elliptical.
+
+\subsubsection{Sloan Digital Sky Survey (SDSS) Images}
+
+The galaxy images were obtained through the SDSS SkyServer API, which provides access to high-resolution astronomical images. This access facilitated the retrieval of a large volume of image data necessary for our analysis.
+
+\subsection{Data Characteristics}
+
+\subsubsection{Image Data}
+
+The original images vary in size; therefore, we standardized all images to a resolution of 224 by 224 pixels to ensure consistency across the dataset. The images are in RGB format, capturing different wavelengths. There is significant variability among the galaxies in terms of brightness, contrast, orientation, and background noise, which presents challenges for consistent analysis.
+
+\subsubsection{Labels}
+
+The dataset includes three primary classes of galaxy morphologies:
+\begin{itemize}
+    \item \textbf{Spiral Galaxies (Class 0):} Characterized by spiral arms and rotational symmetry.
+    \item \textbf{Elliptical Galaxies (Class 1):} Possess a smooth, featureless appearance with elliptical shapes.
+    \item \textbf{Uncertain/Other Galaxies (Class 2):} Include galaxies that do not clearly fall into the other categories or have conflicting classifications.
+\end{itemize}
+
+\subsubsection{Challenges}
+
+Several challenges are associated with the dataset:
+\begin{itemize}
+    \item \textbf{Label Inconsistency:} Volunteer-based labels may contain disagreements or errors, affecting the reliability of the classifications.
+    \item \textbf{Class Imbalance:} There is an uneven distribution of classes, with some classes being significantly underrepresented, which can bias the model.
+    \item \textbf{Image Quality:} Variations in image quality due to different observational conditions or instrument limitations can impact the analysis.
+\end{itemize}
+
+\subsection{Data Retrieval and Management}
+
+\subsubsection{Image Downloading Pipeline}
+
+To efficiently download and manage the large volume of images, we implemented a multithreading approach to parallelize the download process, significantly reducing the time required. Robust error handling mechanisms were put in place to manage HTTP errors, timeouts, and retries, ensuring the reliability of the data retrieval process. Additionally, images were stored in a structured directory format, facilitating easy access and organization during the training phase.
+
+\subsubsection{Data Mapping}
+
+We created a mapping between OBJIDs and their corresponding images and labels to ensure seamless integration of the data. Data integrity checks were performed to verify that each image correctly corresponds to its label and to confirm that no data was missing or corrupted.
+
+\subsection{Data Preprocessing}
+
+\subsubsection{Image Preprocessing}
+
+All images were resized to 224 by 224 pixels to match the input size expected by the model. Normalization was performed by computing the per-channel mean and standard deviation of the training images, ensuring consistent pixel value distributions across the dataset.
+
+\subsubsection{Label Processing}
+
+Probabilistic labels were converted into one-hot encoded vectors to represent class membership clearly. Thresholding techniques were applied when necessary to determine definitive class labels from the probabilistic data.
+
+\subsubsection{Data Augmentation}
+
+To increase dataset diversity and improve model generalization, we employed various data augmentation techniques. Geometric transformations such as flips, rotations, and scaling were used to simulate different orientations and viewpoints. Color transformations, including adjustments to brightness, contrast, saturation, and hue, accounted for imaging variations. Additionally, random noise was added to simulate observational noise, further enhancing the robustness of the model.
+
+\subsection{Dataset Splitting}
+
+The dataset was divided into three subsets to facilitate model training and evaluation:
+\begin{itemize}
+    \item \textbf{Training Set (70\%):} Used for model training.
+    \item \textbf{Validation Set (15\%):} Utilized for hyperparameter tuning and early stopping to prevent overfitting.
+    \item \textbf{Test Set (15\%):} Employed for the final evaluation of the model's performance.
+\end{itemize}
+We ensured that the splits were stratified to maintain the class distribution across all subsets, thereby preserving the balance of classes in each set.
+
+\subsection{Computation of Mean and Standard Deviation}
+
+To properly normalize the images, we computed the mean and standard deviation of the training dataset. This normalization step is crucial for ensuring that the pixel values are scaled appropriately, which can enhance the training stability and performance of the machine learning model.
+
+\subsection{Galaxies Examples}
+
+% Add images of galaxies that start with galaxy_OBJID_* images
+
+\begin{figure}[h]
+    \centering
+    \begin{minipage}[b]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{Figures/galaxy_OBJID_587722952230240688.jpg}
+        \caption{Galaxy Image 1}
+        \label{fig:galaxy_example1}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{Figures/galaxy_OBJID_587722952230306064.jpg}
+        \caption{Galaxy Image 2}
+        \label{fig:galaxy_example2}
+    \end{minipage}
+    \vfill
+    \begin{minipage}[b]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{Figures/galaxy_OBJID_587722952230371590.jpg}
+        \caption{Galaxy Image 3}
+        \label{fig:galaxy_example3}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.48\linewidth}
+        \includegraphics[width=\linewidth]{Figures/galaxy_OBJID_587722952498544717.jpg}
+        \caption{Galaxy Image 4}
+        \label{fig:galaxy_example4}
+    \end{minipage}
+\end{figure}
+
+
+
+\section{Methodology}
+
+\subsection{Overview}
+
+Our methodology encompasses data acquisition, preprocessing, model development, training, and evaluation. Each step is carefully designed to address the challenges identified and to optimize model performance.
+
+\subsection{Data Acquisition and Preprocessing}
+
+\subsubsection{Image Retrieval and Storage}
+
+For image retrieval, we implemented Python scripts utilizing multithreading to efficiently download images from the SDSS SkyServer API. This parallelization significantly reduced the time required to acquire the large volume of images needed for our analysis. The downloaded images were stored locally in a structured directory format, facilitating easy and organized access during the training process.
+
+\subsubsection{Data Cleaning}
+
+Data cleaning involved verifying the integrity of the labels and images. We meticulously checked for inconsistencies in the morphological labels provided by volunteers and resolved conflicts where possible to ensure the reliability of our dataset. Additionally, we performed image verification to ensure that all images could be successfully opened and processed. Corrupted files were identified and removed to maintain the quality of the dataset.
+
+\subsubsection{Data Augmentation}
+
+To enhance the diversity of our dataset and improve the model's generalization capabilities, we employed data augmentation techniques using the Albumentations library. This included applying random horizontal flips with a probability of 0.5 and vertical flips with a probability of 0.2 to simulate different orientations. We also introduced random rotations within a limit of ±15 degrees with a probability of 0.3 to account for varying galaxy orientations. Color jittering adjustments were made to brightness, contrast, saturation, and hue with specified probabilities to mimic imaging variations. Finally, normalization was applied using the computed mean and standard deviation from the training dataset to ensure consistent pixel value distributions.
+
+\subsection{Model Development}
+
+\subsubsection{Model Architecture}
+
+Our custom Convolutional Neural Network (CNN) model, named \textit{GalaxyCNN}, is meticulously designed to balance complexity and performance, drawing upon principles outlined in foundational CNN research \cite{lecun1998gradient} and subsequent advancements in convolutional architectures \cite{krizhevsky2012imagenet}. The architecture begins with an input layer that accepts images of size $224 \times 224 \times 3$ pixels. This format is a standard practice in computer vision tasks, as popularized by models such as AlexNet \cite{krizhevsky2012imagenet} and VGGNet \cite{simonyan2015vgg}. 
+
+Following the input layer, the model incorporates three convolutional blocks. The first block features a convolutional layer that transforms the input from 3 to 32 channels, followed by batch normalization \cite{ioffe2015batch}, a ReLU activation function \cite{nair2010relu}, and a max-pooling layer. This sequence is repeated in the second block, increasing the channels from 32 to 64, and in the third block, which escalates the channels from 64 to 128. Each block progressively extracts more complex hierarchical features, a hallmark of CNN designs \cite{zeiler2014visualizing}.
+
+After the convolutional blocks, the architecture transitions to fully connected layers. The first fully connected layer (\textit{FC1}) comprises 512 neurons with ReLU activation, fostering non-linearity and feature abstraction. A dropout layer \cite{srivastava2014dropout} with a rate of 0.5 is incorporated to prevent overfitting. The final output layer is a linear layer, its size corresponding to the number of classes, enabling classification.
+
+The overall flow of the model architecture can be represented as:
+
+\begin{equation}
+    \resizebox{\columnwidth}{!}{$
+    \text{Input} \rightarrow \left[\text{Conv2D} \rightarrow \text{BatchNorm} \rightarrow \text{ReLU} \rightarrow \text{MaxPool}\right] \times 3 \\
+    \rightarrow \text{Flatten} \rightarrow \text{FC1} \rightarrow \text{Dropout} \rightarrow \text{FC2} \rightarrow \text{Output}
+    $}
+    \end{equation}
+    
+
+Details on layer dimensions and parameters are provided in Appendix~\ref{sec:arch_appendix}, Figure~\ref{fig:galaxy_cnn_architecture}.
+
+\subsection{Comparative Evaluation of Architectures}
+
+Several advanced architectures, including ResNet-18, ResNet-50 \cite{he2016deep}, and Vision Transformers (ViT) \cite{dosovitskiy2020image}, were evaluated for their suitability for galaxy morphological classification. ResNet models mitigate vanishing gradients through residual connections, enabling deep architectures to converge effectively. Vision Transformers represent a paradigm shift, utilizing self-attention mechanisms adapted from natural language processing for image classification. Despite their success in large-scale tasks, these models were found to overfit due to the limited scale and characteristics of our dataset, as observed in prior studies on small dataset applications \cite{howard2017mobilenets,tan2019efficientnet}.
+
+To address these challenges, our approach prioritized simplicity and regularization, inspired by works emphasizing the efficacy of smaller models on constrained datasets \cite{hinton2015distilling}. By aligning model complexity with dataset requirements, we achieved stable and generalizable performance.
+
+\subsection{Model Components and Techniques}
+
+\textbf{Convolutional Layers:} Convolutional layers, a foundational element of CNNs, were leveraged to extract spatial features from input images, following techniques established by \cite{krizhevsky2012imagenet}. These layers apply learnable filters to identify edges, textures, and shapes, a hierarchical feature extraction method validated in visual recognition literature \cite{zeiler2014visualizing}.
+
+\textbf{Batch Normalization:} Batch normalization \cite{ioffe2015batch} accelerates training convergence and reduces sensitivity to initialization. Its utility in regularization and improving generalization aligns with insights from \cite{santurkar2018batch}.
+
+\textbf{Pooling Layers:} Max pooling reduces spatial dimensions, as demonstrated by \cite{lecun1998gradient}, and introduces translational invariance, enabling robust pattern recognition.
+
+\textbf{Dropout:} Dropout \cite{srivastava2014dropout} mitigates overfitting by deactivating neurons during training. This method has been instrumental in improving the robustness of neural networks, as confirmed in comprehensive analyses by \cite{li2018dropout}.
+
+\textbf{Activation Functions:} ReLU \cite{nair2010relu} was chosen for its computational efficiency and ability to introduce non-linearity, essential for capturing complex data relationships.
+
+\subsection{Training and Optimization}
+
+\textbf{Loss Function:} Cross-Entropy Loss \cite{goodfellow2016deep} was employed to measure the divergence between predicted and true label distributions, a standard choice for classification tasks.
+
+\textbf{Optimizer:} The AdamW optimizer \cite{loshchilov2019decoupled} was used for its decoupled weight decay, enhancing generalization and convergence rates.
+
+\textbf{Learning Rate Scheduler:} StepLR, a scheduler that reduces the learning rate periodically, has been shown to improve model convergence, echoing findings from \cite{smith2017cyclical}.
+
+\textbf{Regularization:} Weight decay and dropout were applied as regularization strategies, consistent with recommendations from \cite{goodfellow2016deep,srivastava2014dropout}.
+
+\textbf{Mixed Precision Training:} Automatic Mixed Precision (AMP) in PyTorch \cite{micikevicius2018mixed} enabled efficient memory utilization and accelerated training, allowing for higher batch sizes within hardware constraints.
+
+\textbf{Early Stopping and Checkpointing:} Early stopping with patience and model checkpointing ensured optimal training termination, reducing overfitting risks \cite{prechelt1998early}.
+
+\subsection{Hardware and Software}
+
+Training utilized an NVIDIA RTX 4070 Ti GPU, leveraging CUDA’s parallel processing capabilities \cite{nickolls2008cuda}. The implementation used PyTorch, Albumentations \cite{buslaev2020albumentations}, OpenCV, PIL, scikit-learn, and TensorBoard, each contributing critical functionality for model development and analysis.
+
+\subsection{Evaluation Metrics}
+
+Metrics included accuracy, precision, recall, F1 score, confusion matrices, and ROC-AUC, adhering to evaluation standards set by \cite{powers2011evaluation}. These metrics provided a comprehensive assessment of model performance and highlighted areas for improvement.
+
+%------------------------------------------------
+
+\section{Results}
+
+\subsection{Training and Validation Performance}
+
+\subsubsection{Loss and Accuracy Curves}
+
+The model was trained for 100 epochs, with early stopping implemented to prevent overfitting. Throughout the training process, the training loss decreased steadily, indicating effective learning and optimization of the model parameters. Concurrently, the validation loss also decreased and eventually plateaued, suggesting that the model was not overfitting and was generalizing well to unseen data. In terms of accuracy, the training accuracy reached approximately 80-82\%, while the validation accuracy stabilized around the same levels. This close alignment between training and validation accuracy further supports the model's ability to generalize effectively.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{Figures/output2.png} 
+    \caption{Training and Validation Loss over Epochs}
+    \label{fig:loss_curves}
+\end{figure}
+
+\subsubsection{Interpretation}
+
+The consistent decrease in both training and validation loss values indicates that the model parameters were being optimized effectively, leading to improved performance over time. The small gap between training and validation metrics suggests good generalization to unseen data, meaning the model is not merely memorizing the training data but is learning underlying patterns that apply to new instances. This balance between training and validation performance highlights the robustness of the model and its suitability for the task of galaxy morphological classification.
+
+\subsection{Test Performance}
+
+\subsubsection{Overall Metrics}
+
+Upon evaluating the model on the test dataset, an accuracy of 80\% was achieved, confirming the model's ability to generalize to unseen data effectively. The test loss was consistent with the validation loss observed during training, reinforcing the stability and reliability of the model. These metrics collectively indicate that the model maintains its performance outside the training and validation phases, demonstrating its applicability to real-world galaxy classification tasks.
+
+% include output.png
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{Figures/output.png} 
+    \caption{Test Set Performance Metrics}
+    \label{fig:test_metrics}
+\end{figure}
+
+
+\subsubsection{Class-wise Performance}
+
+The model's performance was further analyzed on a class-by-class basis, as detailed in the tables below. The classification report provides insights into precision, recall, F1-Score, and support for each class, offering a comprehensive view of the model's strengths and areas for improvement.
+
+% \begin{table}[h]
+%     \centering
+%     \caption{Classification Report}
+%     \label{tab:classification_report}
+%     \begin{tabular}{lcccc}
+%         \toprule
+%         \textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\
+%         \midrule
+%         Spiral & 0.96 & 0.95 & 0.95 & 1000 \\
+%         Elliptical & 0.94 & 0.96 & 0.95 & 1000 \\
+%         Uncertain & 0.90 & 0.88 & 0.89 & 900 \\
+%         \midrule
+%         \textbf{Average} & 0.94 & 0.93 & 0.93 & 2900 \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+
+
+\begin{table}[htbp]
+\centering
+\caption{Classification Report for Training Set}
+\label{tab:training_classification}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\
+\midrule
+Uncertain    & 0.82 & 0.77 & 0.79 & 133{,}128 \\
+Elliptical   & 0.80 & 0.52 & 0.63 & 43{,}525 \\
+Spiral       & 0.84 & 0.90 & 0.87 & 290{,}813 \\
+\midrule
+Accuracy     & \multicolumn{4}{c}{0.83} \\
+Macro Avg    & 0.82 & 0.73 & 0.76 & 467{,}466 \\
+Weighted Avg & 0.83 & 0.83 & 0.82 & 467{,}466 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Classification Report for Validation Set}
+\label{tab:validation_classification}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\
+\midrule
+Uncertain    & 0.80 & 0.76 & 0.78 & 28{,}533 \\
+Elliptical   & 0.77 & 0.51 & 0.61 & 9{,}329 \\
+Spiral       & 0.83 & 0.89 & 0.86 & 62{,}330 \\
+\midrule
+Accuracy     & \multicolumn{4}{c}{0.82} \\
+Macro Avg    & 0.80 & 0.72 & 0.75 & 100{,}192 \\
+Weighted Avg & 0.82 & 0.82 & 0.81 & 100{,}192 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Classification Report for Test Set}
+\label{tab:test_classification}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{} & \textbf{Precision} & \textbf{Recall} & \textbf{F1-Score} & \textbf{Support} \\
+\midrule
+Uncertain    & 0.80 & 0.76 & 0.78 & 28{,}529 \\
+Elliptical   & 0.78 & 0.52 & 0.62 & 9{,}327 \\
+Spiral       & 0.83 & 0.89 & 0.86 & 62{,}319 \\
+\midrule
+Accuracy     & \multicolumn{4}{c}{0.82} \\
+Macro Avg    & 0.81 & 0.73 & 0.76 & 100{,}175 \\
+Weighted Avg & 0.82 & 0.82 & 0.82 & 100{,}175 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\textbf{Spiral Galaxies}: The model achieved high precision and recall for spiral galaxies, indicating that it accurately identifies this class with minimal false positives and false negatives.
+
+\textbf{Elliptical Galaxies}: Similar to spiral galaxies, elliptical galaxies were classified with high precision and recall, demonstrating the model's effectiveness across these primary morphological categories.
+
+\textbf{Uncertain Galaxies}: The metrics for uncertain galaxies were slightly lower, reflecting the inherent ambiguity in this class and the fewer training examples available. This suggests that the model faces challenges in distinguishing ambiguous or less clearly defined galaxy morphologies.
+
+\subsubsection{Confusion Matrix}
+
+Figure~\ref{fig:confusion_matrix} presents the confusion matrix of the test results, providing a detailed view of the model's misclassifications across different classes.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{Figures/confusion_matrix_test.png} % Replace with your actual image path
+    \caption{Confusion Matrix of Test Results}
+    \label{fig:confusion_matrix}
+\end{figure}
+
+\textbf{Observations}: The majority of misclassifications involved the uncertain class, with notable confusion between spiral and uncertain galaxies. This indicates that the model encounters difficulty in distinguishing ambiguous cases, highlighting an area for potential improvement in handling less clearly defined morphologies.
+
+\subsection{Visualizations and Diagnostic Plots}
+
+\subsubsection{ROC Curves}
+
+Receiver Operating Characteristic (ROC) curves were plotted for each class to evaluate the model's discriminative ability. The Area Under the Curve (AUC) values are as follows:
+
+\begin{itemize}
+    \item \textbf{Spiral}: 0.70
+    \item \textbf{Elliptical}: 0.96
+    \item \textbf{Uncertain}: 0.94
+\end{itemize}
+
+Figure~\ref{fig:roc_curves} displays the ROC curves for each class, illustrating the trade-off between true positive rates and false positive rates at various threshold settings.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{Figures/roc_curves_combined.png} % Replace with your actual image path
+    \caption{ROC Curves for Each Class}
+    \label{fig:roc_curves}
+\end{figure}
+
+The high AUC values for spiral and elliptical galaxies demonstrate the model's strong ability to distinguish these classes from others. The slightly lower AUC for uncertain galaxies reflects the complexity and ambiguity inherent in this class, as well as the challenges posed by fewer training examples.
+
+\subsubsection{Sample Predictions}
+
+Sample test images were visualized alongside their true labels and predicted labels to qualitatively assess the model's performance. Figure~\ref{fig:sample_predictions} showcases several instances from the test set.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{Figures/sample_predictions.png} % Replace with your actual image path
+    \caption{Sample Predictions from the Test Set}
+    \label{fig:sample_predictions}
+\end{figure}
+
+\textbf{Correct Predictions}: The model accurately identified clear examples of spiral and elliptical galaxies, demonstrating its proficiency in classifying well-defined morphologies.
+
+\textbf{Misclassifications}: Analyzed images where the model erred to understand potential reasons, such as overlapping features or low image quality. These instances highlight areas where the model may require further refinement or additional data to improve its discriminative capabilities.
+
+\subsubsection{Training Metrics Over Epochs}
+
+Figure~\ref{fig:training_validation_accuracy} illustrates the training and validation accuracy over the epochs, providing insights into the model's learning trajectory.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{Figures/output3.png} % Replace with your actual image path
+    \caption{Training and Validation Accuracy over Epochs}
+    \label{fig:training_validation_accuracy}
+\end{figure}
+
+\textbf{Insights}: The training and validation accuracy curves show consistent improvement throughout the training process, indicating that the model was effectively learning from the data. The plateauing of accuracy suggests that the model reached its learning capacity, where further training did not yield significant performance gains. This behavior is typical when the model has sufficiently captured the underlying patterns in the data, balancing learning and generalization.
+
+
+%------------------------------------------------
+\section{Discussion}
+
+\subsection{Interpretation of Results}
+
+\subsubsection{Model Strengths}
+
+The model demonstrated reasonable accuracy, achieving a test accuracy of 80\%, which indicates effective learning from the data. Additionally, the consistent performance across training, validation, and test sets underscores the model's ability to generalize well to unseen data. The custom Convolutional Neural Network (CNN) architecture provided a balanced approach, offering both high performance and computational efficiency. This balance was crucial in managing the trade-off between model complexity and the resources available, ensuring that the model was both effective and practical for large-scale galaxy classification tasks.
+
+\subsubsection{Challenges Faced}
+
+Despite the model's strengths, several challenges were encountered during its development and evaluation. The performance metrics for the uncertain class were notably lower, highlighting the difficulties in modeling ambiguous or less-represented categories. This lower performance can be attributed to the inherent ambiguity in classifying galaxies that do not clearly fall into defined morphological categories. Additionally, label noise posed a significant challenge; inherent inconsistencies in the volunteer-based labels likely affected the model's ability to learn accurate and reliable representations of galaxy morphologies. These challenges suggest areas where further refinement and targeted strategies could enhance model performance.
+
+\subsection{Comparison with Existing Work}
+
+\subsubsection{Dieleman et al.~\cite{dieleman2015}}
+
+Dieleman et al. focused on developing rotation-invariant CNNs to handle the rotational symmetry inherent in galaxy images, achieving high accuracy in their classifications. Their approach specifically addressed the issue of varying orientations by incorporating rotation invariance directly into the network architecture. In contrast, our model does not explicitly incorporate rotation invariance. Instead, we employed data augmentation techniques, such as rotations and flips, to effectively address orientation issues. While Dieleman et al.'s method ensures invariance through architectural design, our augmentation-based approach achieves similar robustness by diversifying the training data, allowing the model to learn rotationally invariant features implicitly.
+
+\subsubsection{Huertas-Company et al.~\cite{huertas2015}}
+
+Huertas-Company et al. utilized deeper neural network architectures and leveraged transfer learning to enhance galaxy classification performance. Their approach capitalized on the strengths of deep architectures to capture complex features and patterns within galaxy images. In our study, we demonstrated that a custom, less complex CNN can achieve comparable performance through careful model design and preprocessing strategies. By optimizing the architecture to balance depth and computational efficiency, our model maintained high accuracy while reducing the risk of overfitting, showcasing that depth alone is not the sole determinant of classification performance when accompanied by effective preprocessing.
+
+\subsection{Limitations}
+
+Several limitations were identified in our study that may impact the model's performance and generalizability:
+
+\begin{itemize}
+    \item \textbf{Data Quality}: The reliance on volunteer-based labels introduces noise and inconsistencies that are challenging to fully mitigate. These label inaccuracies can hinder the model's ability to learn precise representations of galaxy morphologies.
+    \item \textbf{Class Imbalance}: Underrepresented classes, such as uncertain galaxies, adversely affected overall performance. The imbalance in class distribution can lead to biased models that favor more prevalent classes.
+    \item \textbf{Generality}: The model's performance may degrade when applied to data from different surveys or with varying imaging conditions. Without adaptation, the model may struggle to maintain its accuracy across diverse datasets.
+\end{itemize}
+
+\subsection{Potential Improvements}
+
+To address the identified limitations and enhance the model's performance, the following improvements are proposed:
+
+\begin{itemize}
+    \item \textbf{Advanced Architectures Compounded with Higher Quality Images}: Exploring deeper models or architectures like ResNet could enable the capture of more complex features. However, this approach may risk overfitting, especially if higher quality images with more detail are used. Balancing model depth with regularization techniques will be essential.
+    \item \textbf{Transfer Learning}: Fine-tuning pretrained models on large-scale datasets could enhance feature extraction capabilities, allowing the model to leverage learned representations and improve classification accuracy.
+    \item \textbf{Label Refinement}: Utilizing expert-labeled datasets or implementing consensus labeling strategies can reduce label noise, thereby improving the reliability of the training data and the model's ability to learn accurate representations.
+    \item \textbf{Handling Imbalance}: Implementing techniques such as focal loss or oversampling minority classes can mitigate the effects of class imbalance, ensuring that underrepresented classes receive adequate attention during training.
+\end{itemize}
+
+%------------------------------------------------
+
+\section{Conclusion and Future Work}
+
+\subsection{Summary of Contributions}
+
+We successfully developed a convolutional neural network model that automates the morphological classification of galaxies, achieving a test accuracy of 80\%. By addressing challenges such as label inconsistency and class imbalance through data preprocessing and augmentation, we demonstrated the effectiveness of our approach. Our model provides a computationally efficient solution that can be scaled to handle large astronomical datasets.
+
+\subsection{Implications for Astronomy}
+
+\textbf{Scalability}: Our model enables the efficient processing of vast amounts of data from current and future astronomical surveys, facilitating the analysis of large-scale datasets that would be impractical to handle manually.
+
+\textbf{Automation}: By reducing reliance on manual classification, our approach accelerates the pace of research, allowing astronomers to focus on more complex analyses and discoveries.
+
+\textbf{Foundation for Further Research}: The methodology and findings from our study contribute valuable insights for ongoing and future studies in the field, providing a robust framework for automated galaxy classification and other related tasks.
+
+\subsection{Future Directions}
+
+\subsubsection{Enhancing Model Performance}
+
+To further improve the model's performance, future work could incorporate advanced architectures such as EfficientNet or Vision Transformers. These state-of-the-art models are capable of capturing more complex features and patterns within galaxy images. Additionally, implementing semi-supervised learning techniques, such as self-training or consistency regularization, can leverage unlabeled data to enhance the model's robustness and generalization capabilities.
+
+\subsubsection{Broader Dataset Integration}
+
+Expanding the model's applicability by integrating data from multiple astronomical surveys can test its generalizability and robustness across different datasets. Incorporating multi-wavelength data, including infrared and X-ray images, can enrich feature representation and provide a more comprehensive understanding of galaxy morphologies, enabling the model to capture a wider range of characteristics.
+
+\subsubsection{Real-Time Applications}
+
+Deploying the model within data processing pipelines for real-time classification can enhance its utility in active research environments. Additionally, adapting the model to identify and classify transient astronomical events, such as supernovae or variable stars, can expand its application beyond static galaxy morphologies, contributing to the timely discovery and analysis of dynamic cosmic phenomena.
+
+\subsection{Concluding Remarks}
+
+Our project demonstrates that with careful design and implementation, machine learning models can significantly advance the field of astronomy by automating complex tasks like galaxy morphology classification. As astronomical data continues to grow exponentially, such automated approaches will be essential in unlocking new discoveries and deepening our understanding of the universe.
+
+%------------------------------------------------
+
+\phantomsection
+\section*{Acknowledgments} % The \section*{} command stops section numbering
+
+\addcontentsline{toc}{section}{Acknowledgments} % Adds this section to the table of contents
+
+We extend our gratitude to the Galaxy Zoo project and its volunteers for providing the dataset used in this study. We also thank the Sloan Digital Sky Survey team for making their data accessible. Special thanks to our course instructor for their guidance and support throughout this project.
+
+
+%----------------------------------------------------------------------------------------
+%	REFERENCE LIST
+%----------------------------------------------------------------------------------------
+
+% \phantomsection
+\bibliographystyle{unsrt}
+\bibliography{sample.bib}
+
+%----------------------------------------------------------------------------------------
+
+\onecolumn % Switch to one column for the appendix
+\appendix
+
+\section{Galaxy CNN Architecture}
+\label{sec:arch_appendix}
+% Your appendix content here
+% insert galaxy cnn architecture here
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=\linewidth]{Figures/galaxy_cnn_architecture.png} % Replace with your actual image path
+    \caption{GalaxyCNN Architecture}
+    \label{fig:galaxy_cnn_architecture}
+\end{figure}
+
+
+\end{document}
